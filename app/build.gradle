@@ -1,0 +1,40 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.armory.downloadmanager"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.armory.downloadmanager.lite"
+        // Android 5.0 and newer.
+        minSdk 21
+        targetSdk 34
+        versionCode 4
+        versionName "1.2-lite"
+    }
+
+    buildTypes {
+        debug {
+            // Runs at full speed. Debuggable apps are noticeably slower.
+            debuggable false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        // Lets Android 5 use newer Java classes the app relies on.
+        coreLibraryDesugaringEnabled true
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.3"
+}
